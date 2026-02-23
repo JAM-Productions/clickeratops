@@ -103,7 +103,18 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Load game from local storage on mount
     useEffect(() => {
-        const savedState = localStorage.getItem('clikceratops_save');
+        let savedState = localStorage.getItem('clickeratops_save');
+
+        // Migration from old key
+        if (!savedState) {
+            const oldSavedState = localStorage.getItem('clikceratops_save');
+            if (oldSavedState) {
+                savedState = oldSavedState;
+                localStorage.setItem('clickeratops_save', oldSavedState);
+                localStorage.removeItem('clikceratops_save');
+            }
+        }
+
         if (savedState) {
             try {
                 const parsedState = JSON.parse(savedState);
@@ -124,7 +135,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     useEffect(() => {
         const saveInterval = setInterval(() => {
-            localStorage.setItem('clikceratops_save', JSON.stringify({ ...stateRef.current, lastSaveTime: Date.now() }));
+            localStorage.setItem('clickeratops_save', JSON.stringify({ ...stateRef.current, lastSaveTime: Date.now() }));
         }, 5000); // Save every 5 seconds
 
         return () => clearInterval(saveInterval);

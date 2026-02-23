@@ -31,7 +31,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                         <Settings size={24} />
                     </button>
 
-                    <h1 className={clsx('text-4xl font-bold mb-2', currentTheme.colors.accent)}>CLIKCERATOPS</h1>
+                    <h1 className={clsx('text-4xl font-bold mb-2', currentTheme.colors.accent)}>CLICKERATOPS</h1>
                     <div className="flex justify-center gap-4 text-sm opacity-80">
                         <span>{t.points}: {Math.floor(state.points)}</span>
                         <span>{t.gems}: {state.gems}</span>

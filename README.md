@@ -1,6 +1,6 @@
-# Clikceratops
+# Clickeratops
 
-Welcome to Clikceratops, a dinosaur-themed clicker game built with React, TypeScript, Vite, and Tailwind CSS. Click the dinosaur to earn points, purchase upgrades to increase your earnings, and unlock new themes to customize your gaming experience.
+Welcome to Clickeratops, a dinosaur-themed clicker game built with React, TypeScript, Vite, and Tailwind CSS. Click the dinosaur to earn points, purchase upgrades to increase your earnings, and unlock new themes to customize your gaming experience.
 
 ## Technologies Used
 
@@ -22,7 +22,7 @@ You'll need to have Node.js and npm installed on your machine.
 
 1. Clone the repo:
    ```sh
-   git clone https://github.com/JAM-Productions/clikceratops.git
+   git clone https://github.com/JAM-Productions/clickeratops.git
    ```
 2. Install NPM packages:
    ```sh
