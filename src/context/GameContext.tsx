@@ -2,6 +2,9 @@ import React, { createContext, useContext, useReducer, useEffect, useRef } from 
 import type { GameState, GameAction, GameContextType } from '../types/game';
 import { INITIAL_UPGRADES, INITIAL_THEMES } from '../data/initialData';
 
+const SAVE_KEY = 'clickeratops_save';
+const LEGACY_SAVE_KEY = 'clikceratops_save';
+
 const INITIAL_STATE: GameState = {
     points: 0,
     gems: 0,
@@ -103,15 +106,15 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Load game from local storage on mount
     useEffect(() => {
-        let savedState = localStorage.getItem('clickeratops_save');
+        let savedState = localStorage.getItem(SAVE_KEY);
 
         // Migration from old key
         if (!savedState) {
-            const oldSavedState = localStorage.getItem('clikceratops_save');
+            const oldSavedState = localStorage.getItem(LEGACY_SAVE_KEY);
             if (oldSavedState) {
                 savedState = oldSavedState;
-                localStorage.setItem('clickeratops_save', oldSavedState);
-                localStorage.removeItem('clikceratops_save');
+                localStorage.setItem(SAVE_KEY, oldSavedState);
+                localStorage.removeItem(LEGACY_SAVE_KEY);
             }
         }
 
@@ -135,7 +138,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     useEffect(() => {
         const saveInterval = setInterval(() => {
-            localStorage.setItem('clickeratops_save', JSON.stringify({ ...stateRef.current, lastSaveTime: Date.now() }));
+            localStorage.setItem(SAVE_KEY, JSON.stringify({ ...stateRef.current, lastSaveTime: Date.now() }));
         }, 5000); // Save every 5 seconds
 
         return () => clearInterval(saveInterval);
