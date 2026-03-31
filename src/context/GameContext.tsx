@@ -2,7 +2,7 @@ import React, { createContext, useContext, useReducer, useEffect, useRef } from 
 import type { GameState, GameAction, GameContextType } from '../types/game';
 import { INITIAL_UPGRADES, INITIAL_THEMES } from '../data/initialData';
 
-const INITIAL_STATE: GameState = {
+export const INITIAL_STATE: GameState = {
     points: 0,
     gems: 0,
     totalClicks: 0,
@@ -18,7 +18,7 @@ const INITIAL_STATE: GameState = {
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
-const gameReducer = (state: GameState, action: GameAction): GameState => {
+export const gameReducer = (state: GameState, action: GameAction): GameState => {
     switch (action.type) {
         case 'CLICK': {
             // 1% chance to get a gem on click
